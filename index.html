@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Machedoni - Restaurant Tradițional București</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CSS VARIABLES (Design Tokens) --- */
+        :root {
+            --color-primary: #881337; /* Rose 900 */
+            --color-primary-hover: #9f1239;
+            --color-bg-light: #faf7f2;
+            --color-bg-white: #ffffff;
+            --color-text-dark: #292524; /* Stone 800 */
+            --color-text-muted: #57534e; /* Stone 500 */
+            --color-accent: #fbbf24; /* Amber 400 */
+            --color-accent-hover: #f59e0b;
+            --color-footer: #1c1917; /* Stone 900 */
+            
+            --font-serif: 'Playfair Display', Georgia, serif;
+            --font-sans: 'Inter', system-ui, sans-serif;
+            
+            --transition-smooth: all 0.3s ease;
+        }
+
+        /* --- GLOBAL STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--font-sans);
+            color: var(--color-text-dark);
+            background-color: var(--color-bg-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-serif);
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* --- UTILITY CLASSES --- */
+        .text-center { text-align: center; }
+        .text-primary { color: var(--color-primary); }
+        .text-accent { color: var(--color-accent); }
+        .text-muted { color: var(--color-text-muted); }
+        .mb-2 { margin-bottom: 0.5rem; }
+        .mb-4 { margin-bottom: 1rem; }
+        .mb-8 { margin-bottom: 2rem; }
+        .mt-8 { margin-top: 2rem; }
+        .py-section { padding: 5rem 0; }
+        .flex { display: flex; }
+        .items-center { align-items: center; }
+        .justify-between { justify-content: space-between; }
+        .justify-center { justify-content: center; }
+        
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.3s;
+            border: none;
+            font-family: var(--font-sans);
+            font-size: 1rem;
+        }
+        .btn:hover { transform: scale(1.05); }
+        
+        .btn-primary {
+            background-color: var(--color-primary);
+            color: white;
+            box-shadow: 0 4px 15px rgba(136, 19, 55, 0.3);
+        }
+        .btn-primary:hover { background-color: var(--color-primary-hover); }
+        
+        .btn-outline-white {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        .btn-outline-white:hover { background-color: rgba(255,255,255,0.1); }
+
+        .btn-accent {
+            background-color: var(--color-accent);
+            color: var(--color-primary);
+        }
+        .btn-accent:hover { background-color: var(--color-accent-hover); }
+
+        .btn-dark {
+            background-color: var(--color-text-dark);
+            color: white;
+        }
+        .btn-dark:hover { background-color: #000; }
+
+        /* --- LAYOUT GRID --- */
+        .grid { display: grid; gap: 2rem; }
+        .grid-cols-1 { grid-template-columns: 1fr; }
+        @media (min-width: 768px) {
+            .md\:grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+            .md\:grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+            .md\:flex-row { flex-direction: row; }
+        }
+        @media (min-width: 1024px) {
+            .lg\:grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+            .lg\:grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        /* --- NAVIGATION --- */
+        .top-banner {
+            background-color: var(--color-footer);
+            color: #d6d3d1;
+            font-size: 0.8rem;
+            text-align: center;
+            padding: 0.5rem;
+            border-bottom: 1px solid #292524;
+            display: none;
+        }
+        @media(min-width: 768px) { .top-banner { display: block; } }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.5rem 0;
+            transition: var(--transition-smooth);
+            background-color: rgba(76, 5, 25, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        .navbar.scrolled {
+            padding: 0.8rem 0;
+            background-color: rgba(76, 5, 25, 1);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+        .has-top-banner .navbar { top: 32px; } /* Adjust if top banner is visible */
+        .navbar.scrolled { top: 0; }
+
+        .nav-container { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: var(--font-serif); font-size: 1.8rem; font-weight: 700; color: white; cursor: pointer; }
+        
+        .desktop-menu { display: none; align-items: center; gap: 2rem; }
+        @media(min-width: 768px) { .desktop-menu { display: flex; } }
+        
+        .nav-link {
+            color: #e7e5e4;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: color 0.3s;
+            border: none;
+            background: none;
+            padding-bottom: 4px;
+        }
+        .nav-link:hover, .nav-link.active { color: var(--color-accent); }
+        .nav-link.active { border-bottom: 2px solid var(--color-accent); }
+
+        .mobile-toggle {
+            display: block; background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer;
+        }
+        @media(min-width: 768px) { .mobile-toggle { display: none; } }
+
+        .mobile-menu {
+            display: none;
+            position: absolute;
+            top: 100%; left: 0; width: 100%;
+            background-color: rgba(76, 5, 25, 0.98);
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding: 1rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .mobile-menu.open { display: flex; flex-direction: column; gap: 1rem; }
+        .mobile-menu .nav-link { font-size: 1.1rem; text-align: left; padding: 0.5rem 0; border: none; }
+        
+        /* --- SPA PAGES MANAGEMENT --- */
+        .page {
+            display: none;
+            opacity: 0;
+            animation: fadeIn 0.5s forwards;
+            padding-top: 80px; /* Offset for fixed navbar */
+            min-height: calc(100vh - 300px);
+        }
+        .page.active { display: block; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- HOME COMPONENTS --- */
+        .hero {
+            position: relative;
+            height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            margin-top: -80px; /* Pull up under transparent nav */
+        }
+        .hero-bg {
+            position: absolute; inset: 0;
+            background-image: url('https://images.unsplash.com/photo-1525610553991-2bede1a236e2?auto=format&fit=crop&q=80&w=1920');
+            background-size: cover; background-position: center; z-index: 0;
+        }
+        .hero-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.6); z-index: 1; }
+        .hero-content { position: relative; z-index: 2; color: white; max-width: 800px; padding: 0 1.5rem; }
+        .hero-title { font-size: clamp(2.5rem, 5vw, 4rem); margin-bottom: 1.5rem; }
+        .hero-subtitle { font-size: clamp(1.2rem, 3vw, 1.5rem); font-weight: 300; margin-bottom: 2.5rem; color: #e7e5e4; }
+        .hero-btns { display: flex; flex-direction: column; gap: 1rem; justify-content: center; }
+        @media(min-width: 600px) { .hero-btns { flex-direction: row; } }
+
+        /* Cards */
+        .card {
+            background: white; border-radius: 1rem; overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05); transition: var(--transition-smooth);
+        }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+        .card-img { height: 250px; overflow: hidden; }
+        .card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .card:hover .card-img img { transform: scale(1.1); }
+        .card-body { padding: 1.5rem; }
+        
+        /* Reviews */
+        .reviews-section { background-color: var(--color-footer); color: white; position: relative; overflow: hidden; }
+        .review-card {
+            background-color: rgba(255,255,255,0.05); padding: 2rem; border-radius: 1rem;
+            border: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(5px);
+        }
+        
+        /* CTA Section */
+        .cta-section { background-color: var(--color-primary); color: white; text-align: center; }
+
+        /* --- MENU COMPONENTS --- */
+        .menu-category { background: white; border-radius: 1.5rem; padding: 2rem; margin-bottom: 3rem; box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
+        .menu-category-title { color: var(--color-primary); border-bottom: 2px solid #fee2e2; padding-bottom: 1rem; margin-bottom: 2rem; font-size: 2rem; }
+        .menu-item { display: flex; gap: 1rem; margin-bottom: 1.5rem; }
+        .menu-item-img { width: 100px; height: 100px; border-radius: 0.8rem; overflow: hidden; flex-shrink: 0; }
+        .menu-item-img img { width: 100%; height: 100%; object-fit: cover; }
+        .menu-item-info { flex: 1; }
+        .menu-item-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem; }
+        .menu-item-name { font-weight: 700; font-size: 1.2rem; color: var(--color-text-dark); padding-right: 1rem; }
+        .menu-item-price { color: var(--color-primary); font-weight: 700; white-space: nowrap; }
+
+        /* --- ABOUT COMPONENTS --- */
+        .about-image { border-radius: 1.5rem; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+
+        /* --- GALLERY COMPONENTS --- */
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+        .gallery-item { aspect-ratio: 1 / 1; border-radius: 1rem; overflow: hidden; position: relative; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .gallery-item:hover img { transform: scale(1.1); }
+        .gallery-overlay {
+            position: absolute; inset: 0; background: rgba(0,0,0,0.4); opacity: 0; transition: opacity 0.3s;
+            display: flex; align-items: center; justify-content: center; color: white; text-align: center; padding: 1rem;
+        }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+        /* --- CONTACT COMPONENTS --- */
+        .contact-card { background: white; border-radius: 1.5rem; overflow: hidden; box-shadow: 0 15px 40px rgba(0,0,0,0.08); }
+        .contact-info { padding: 3rem; }
+        .contact-map { height: 100%; min-height: 400px; }
+        .info-row { display: flex; align-items: flex-start; margin-bottom: 1.5rem; gap: 1rem; }
+        .info-icon { color: var(--color-accent); font-size: 1.5rem; margin-top: 0.2rem; }
+
+        /* --- FOOTER --- */
+        .footer { background-color: #0c0a09; color: #a8a29e; padding: 4rem 0 2rem; border-top: 6px solid var(--color-primary); }
+        .footer-title { color: white; margin-bottom: 1.5rem; }
+        .social-btn { 
+            display: inline-flex; align-items: center; justify-content: center; 
+            width: 40px; height: 40px; border-radius: 50%; background: #292524; color: white; transition: 0.3s; 
+        }
+        .social-btn:hover { background: #1877F2; }
+    </style>
+</head>
+<body class="has-top-banner">
+
+    <!-- Top Info Banner -->
+    <div class="top-banner">
+        <div class="container flex justify-center items-center gap-4">
+            <span><i class="fa-solid fa-location-dot"></i> Strada Anastasie Panu 10, București</span>
+            <span>|</span>
+            <span><i class="fa-regular fa-clock"></i> Zilnic până la 00:00</span>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <div class="logo" onclick="navigateTo('home')">La Machedoni</div>
+            
+            <div class="desktop-menu" id="desktop-links">
+                <!-- Links rendered via JS -->
+            </div>
+
+            <button class="mobile-toggle" id="mobile-toggle">
+                <i class="fa-solid fa-bars" id="toggle-icon"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Drawer -->
+        <div class="mobile-menu" id="mobile-menu">
+            <!-- Links rendered via JS -->
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT CONTAINERS -->
+    <main>
+        
+        <!-- PAGE: HOME -->
+        <div id="page-home" class="page active">
+            <!-- Hero -->
+            <section class="hero">
+                <div class="hero-bg"></div>
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <h1 class="hero-title">Gustul autentic macedonean,<br>chiar în inima Bucureștiului</h1>
+                    <p class="hero-subtitle">Mâncare ca acasă. Porții generoase. Atmosferă de familie.</p>
+                    <div class="hero-btns">
+                        <button class="btn btn-primary" onclick="navigateTo('menu')">Vezi meniul</button>
+                        <button class="btn btn-outline-white" onclick="navigateTo('contact')">Rezervă o masă</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- About Preview -->
+            <section class="py-section">
+                <div class="container grid md:grid-cols-2 items-center gap-8">
+                    <div style="position: relative;">
+                        <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&q=80&w=800" alt="Atmosferă restaurant" style="border-radius: 1rem; box-shadow: 0 20px 40px rgba(0,0,0,0.2);">
+                        <div style="position: absolute; bottom: -20px; right: -20px; background: var(--color-primary); color: white; padding: 1.5rem; border-radius: 1rem; box-shadow: 0 10px 20px rgba(0,0,0,0.2);">
+                            <i class="fa-solid fa-music text-accent" style="font-size: 2rem; margin-bottom: 0.5rem; display: block;"></i>
+                            <span style="font-family: var(--font-serif); font-size: 1.2rem;">Muzică și <br>voie bună!</span>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--color-primary); text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem; font-family: var(--font-sans);">Povestea Noastră</h4>
+                        <h2 style="font-size: 2.5rem; margin-bottom: 1.5rem;">Un loc unde revii cu drag, ca la prieteni acasă.</h2>
+                        <p class="text-muted mb-4">Suntem o familie care iubește să primească oaspeți. La „La Machedoni”, nu vii doar să mănânci; vii să te bucuri de ospitalitatea adevărată, de rețete păstrate cu sfințenie și de o atmosferă caldă unde muzica bună însoțește fiecare masă.</p>
+                        <button style="background:none; border:none; color:var(--color-primary); font-weight:bold; cursor:pointer; font-size:1rem;" onclick="navigateTo('about')">Află povestea noastră <i class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Star Dishes Preview -->
+            <section class="py-section" style="background-color: white;">
+                <div class="container">
+                    <div class="text-center mb-8">
+                        <h2 style="font-size: 2.5rem;">Preparatele noastre vedetă</h2>
+                        <p class="text-muted">Porții generoase, făcute din ingrediente proaspete, gătite cu suflet.</p>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3" id="home-star-dishes">
+                        <!-- Populated via JS -->
+                    </div>
+                    
+                    <div class="text-center mt-8">
+                        <button class="btn btn-dark" onclick="navigateTo('menu')">Descoperă tot meniul</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reviews -->
+            <section class="py-section reviews-section">
+                <i class="fa-solid fa-heart" style="position: absolute; top: -50px; right: -50px; font-size: 300px; opacity: 0.05; transform: rotate(15deg);"></i>
+                <div class="container" style="position: relative; z-index: 1;">
+                    <div class="text-center mb-8">
+                        <h2 style="font-size: 2.5rem; color: white;">Ce spun oaspeții noștri</h2>
+                        <div class="text-accent" style="font-size: 1.5rem;">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2" id="home-reviews">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- CTA -->
+            <section class="py-section cta-section">
+                <div class="container" style="max-width: 800px;">
+                    <h2 style="font-size: 3rem; margin-bottom: 1.5rem;">Te așteptăm la masă, ca în familie!</h2>
+                    <p style="font-size: 1.2rem; color: #fecdd3; margin-bottom: 2.5rem;">Rezervă-ți masa acum și pregătește-te pentru o seară plină de arome, muzică și zâmbete.</p>
+                    <a href="tel:0786359511" class="btn" style="background: white; color: var(--color-primary); font-size: 1.2rem; padding: 1rem 2.5rem;">
+                        <i class="fa-solid fa-phone" style="margin-right: 0.8rem;"></i> Sună pentru rezervare
+                    </a>
+                </div>
+            </section>
+        </div>
+
+        <!-- PAGE: MENU -->
+        <div id="page-menu" class="page">
+            <section class="py-section" style="padding-top: 3rem;">
+                <div class="container" style="max-width: 900px;">
+                    <div class="text-center mb-8">
+                        <h1 style="font-size: 3.5rem;">Meniul Nostru</h1>
+                        <p class="text-muted" style="font-size: 1.1rem;">Rețete autentice, porții sănătoase, preparate cu drag.</p>
+                    </div>
+
+                    <div id="menu-container">
+                        <!-- Categories populated via JS -->
+                    </div>
+
+                    <!-- Drinks Section -->
+                    <div style="background-color: var(--color-footer); color: white; border-radius: 1.5rem; padding: 2.5rem; margin-top: 3rem;">
+                        <h2 style="color: var(--color-accent); border-bottom: 2px solid #444; padding-bottom: 1rem; margin-bottom: 2rem;">Băuturi & Răcoritoare</h2>
+                        <div class="grid md:grid-cols-2">
+                            <div>
+                                <h3 style="font-family: var(--font-sans); margin-bottom: 1rem;">Bere Draft & Craft</h3>
+                                <ul style="color: #a8a29e; display: flex; flex-direction: column; gap: 0.8rem;">
+                                    <li class="flex justify-between"><span>Bere blondă la halbă (400ml)</span> <span>12 lei</span></li>
+                                    <li class="flex justify-between"><span>Bere artizanală locală</span> <span>18 lei</span></li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h3 style="font-family: var(--font-sans); margin-bottom: 1rem;">Vinul Casei</h3>
+                                <ul style="color: #a8a29e; display: flex; flex-direction: column; gap: 0.8rem;">
+                                    <li class="flex justify-between"><span>Carafa de vin alb/roșu (1L)</span> <span>45 lei</span></li>
+                                    <li class="flex justify-between"><span>Pahar vinul casei</span> <span>15 lei</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </div>
+
+        <!-- PAGE: ABOUT -->
+        <div id="page-about" class="page">
+            <section class="py-section" style="background: white; padding-top: 3rem;">
+                <div class="container">
+                    <div class="text-center mb-8">
+                        <h1 style="font-size: 3.5rem;">Povestea La Machedoni</h1>
+                        <p class="text-muted" style="font-size: 1.1rem;">Mai mult decât un restaurant. O familie.</p>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 items-center mb-8" style="gap: 4rem;">
+                        <div class="about-image">
+                            <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&q=80&w=1200" alt="Interior restaurant">
+                        </div>
+                        <div>
+                            <h2 style="color: var(--color-primary); font-size: 2rem;">Ospitalitatea e în sângele nostru</h2>
+                            <p class="mb-4 text-muted" style="font-size: 1.1rem;">Când am deschis „La Machedoni”, nu ne-am dorit să facem doar o simplă afacere. Am vrut să creăm un loc unde bucureștenii să poată fugi de agitație și să se simtă ca acasă, exact așa cum se face în familiile macedonene: cu masa plină, muzică bună pe fundal și o vorbă caldă din partea gazdei.</p>
+                            <p class="text-muted" style="font-size: 1.1rem;">Specificul macedonean nu stă doar în condimente sau în felul de a găti. Stă în <strong style="color: var(--color-text-dark);">bucuria de a împărți</strong>. De aceea, la noi porțiile sunt mereu generoase. Vrem să pleci de la noi sătul, fericit și cu promisiunea că te vei întoarce.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 items-center" style="gap: 4rem;">
+                        <div style="order: 2;">
+                            <div class="about-image">
+                                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&q=80&w=1200" alt="Atmosferă restaurant">
+                            </div>
+                        </div>
+                        <div style="order: 1;">
+                            <h2 style="color: var(--color-primary); font-size: 2rem;">De ce revin oamenii mereu?</h2>
+                            <ul style="display: flex; flex-direction: column; gap: 1rem; margin-top: 1.5rem;">
+                                <li class="flex" style="gap: 1rem; align-items: flex-start;"><i class="fa-solid fa-circle-check text-accent" style="margin-top: 0.3rem; font-size: 1.2rem;"></i><span style="font-size: 1.1rem;">Pentru că gustul este constant și nealterat.</span></li>
+                                <li class="flex" style="gap: 1rem; align-items: flex-start;"><i class="fa-solid fa-circle-check text-accent" style="margin-top: 0.3rem; font-size: 1.2rem;"></i><span style="font-size: 1.1rem;">Pentru că te salutăm pe nume după a doua vizită.</span></li>
+                                <li class="flex" style="gap: 1rem; align-items: flex-start;"><i class="fa-solid fa-circle-check text-accent" style="margin-top: 0.3rem; font-size: 1.2rem;"></i><span style="font-size: 1.1rem;">Pentru muzica și atmosfera care transformă o cină banală într-o sărbătoare.</span></li>
+                                <li class="flex" style="gap: 1rem; align-items: flex-start;"><i class="fa-solid fa-circle-check text-accent" style="margin-top: 0.3rem; font-size: 1.2rem;"></i><span style="font-size: 1.1rem;">Pentru că respectăm rețetele tradiționale, folosind ingrediente curate.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- PAGE: GALLERY -->
+        <div id="page-gallery" class="page">
+            <section class="py-section" style="padding-top: 3rem;">
+                <div class="container">
+                    <div class="text-center mb-8">
+                        <h1 style="font-size: 3.5rem;">Galeria Noastră</h1>
+                        <p class="text-muted" style="font-size: 1.1rem;">O privire în inima restaurantului nostru.</p>
+                    </div>
+                    
+                    <div class="gallery-grid" id="gallery-container">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- PAGE: CONTACT -->
+        <div id="page-contact" class="page">
+            <section class="py-section" style="background: white; padding-top: 3rem;">
+                <div class="container">
+                    <div class="text-center mb-8">
+                        <h1 style="font-size: 3.5rem;">Contact & Rezervări</h1>
+                        <p class="text-muted" style="font-size: 1.1rem;">Te așteptăm cu masa pusă. Dă-ne un telefon!</p>
+                    </div>
+
+                    <div class="contact-card grid lg:grid-cols-2" style="gap: 0; background-color: var(--color-bg-light);">
+                        <div class="contact-info">
+                            <h2 style="color: var(--color-primary); font-size: 2rem; margin-bottom: 2rem;">Informații utile</h2>
+                            
+                            <div class="info-row">
+                                <i class="fa-solid fa-location-dot info-icon"></i>
+                                <div>
+                                    <h3 style="font-family: var(--font-sans); font-size: 1.1rem; margin-bottom: 0.2rem;">Adresă</h3>
+                                    <p class="text-muted">Strada Anastasie Panu 10, București</p>
+                                </div>
+                            </div>
+                            
+                            <div class="info-row">
+                                <i class="fa-regular fa-clock info-icon"></i>
+                                <div>
+                                    <h3 style="font-family: var(--font-sans); font-size: 1.1rem; margin-bottom: 0.2rem;">Program</h3>
+                                    <p class="text-muted">Luni - Duminică: 10:00 - 00:00</p>
+                                    <p style="font-size: 0.9rem; color: #78716c; margin-top: 0.2rem;">Deschis zilnic pentru tine.</p>
+                                </div>
+                            </div>
+
+                            <div class="info-row">
+                                <i class="fa-solid fa-utensils info-icon"></i>
+                                <div>
+                                    <h3 style="font-family: var(--font-sans); font-size: 1.1rem; margin-bottom: 0.2rem;">Servicii</h3>
+                                    <p class="text-muted">Luat masa în locație • La pachet</p>
+                                </div>
+                            </div>
+
+                            <div style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #e7e5e4;">
+                                <h2 style="color: var(--color-primary); font-size: 1.8rem; margin-bottom: 1rem;">Fă o rezervare</h2>
+                                <p class="text-muted mb-4">Cea mai rapidă metodă de a rezerva o masă este să ne suni. Răspundem prompt și pregătim totul pentru sosirea ta.</p>
+                                <a href="tel:0786359511" class="btn btn-primary" style="width: 100%; font-size: 1.2rem; padding: 1.2rem;">
+                                    <i class="fa-solid fa-phone" style="margin-right: 0.8rem;"></i> 0786 359 511
+                                </a>
+                            </div>
+
+                            <div class="flex items-center" style="margin-top: 2rem; gap: 1rem;">
+                                <span style="font-weight: 500; color: var(--color-text-muted);">Urmărește-ne:</span>
+                                <a href="#" class="social-btn" style="background: #1877F2;"><i class="fa-brands fa-facebook-f"></i></a>
+                            </div>
+                        </div>
+
+                        <div class="contact-map">
+                            <iframe 
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1m2!1s0x40b1ff08dd44c207%3A0xc66c117d686f0301!2sStrada%20Anastasie%20Panu%2010%2C%20Bucure%C8%99ti%20031166!5e0!3m2!1sro!2sro!4v1710000000000!5m2!1sro!2sro" 
+                                width="100%" height="100%" style="border:0; min-height: 400px;" 
+                                allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container grid md:grid-cols-3" style="margin-bottom: 3rem;">
+            <div>
+                <h3 class="footer-title" style="font-size: 2rem;">La Machedoni</h3>
+                <p style="margin-bottom: 1.5rem;">Locul din inima Bucureștiului unde te simți mereu ca acasă. Mâncare cinstită, porții generoase și gazde primitoare.</p>
+                <div class="flex" style="gap: 1rem;">
+                    <a href="#" class="social-btn"><i class="fa-brands fa-facebook-f"></i></a>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="footer-title" style="font-family: var(--font-sans); font-size: 1.1rem; text-transform: uppercase; letter-spacing: 1px;">Navigare</h4>
+                <ul style="display: flex; flex-direction: column; gap: 0.8rem;" id="footer-links">
+                    <!-- Populated via JS -->
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="footer-title" style="font-family: var(--font-sans); font-size: 1.1rem; text-transform: uppercase; letter-spacing: 1px;">Contact</h4>
+                <ul style="display: flex; flex-direction: column; gap: 1rem;">
+                    <li class="flex items-center" style="gap: 1rem;"><i class="fa-solid fa-location-dot text-accent"></i> Strada Anastasie Panu 10, București</li>
+                    <li class="flex items-center" style="gap: 1rem;"><i class="fa-solid fa-phone text-accent"></i> <a href="tel:0786359511" style="transition: color 0.3s;">0786 359 511</a></li>
+                    <li class="flex items-center" style="gap: 1rem;"><i class="fa-regular fa-clock text-accent"></i> Luni - Duminică: 10:00 - 00:00</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="container flex justify-between items-center" style="flex-wrap: wrap; padding-top: 2rem; border-top: 1px solid #292524; font-size: 0.9rem;">
+            <p>&copy; <span id="current-year"></span> La Machedoni. Toate drepturile rezervate.</p>
+            <p style="margin-top: 0.5rem;">Făcut cu <i class="fa-solid fa-heart" style="color: var(--color-primary); margin: 0 0.3rem;"></i> pentru mâncare bună.</p>
+        </div>
+    </footer>
+
+    <!-- --- JAVASCRIPT --- -->
+    <script>
+        // 1. DATA (Menus, Gallery, Routes)
+        // ATENȚIE: Înlocuiți linkurile "img" cu căile imaginilor din folderul propriu (ex: "/imagini/piperchi.jpg")
+        
+        const navLinksData = [
+            { id: 'home', label: 'Acasă' },
+            { id: 'menu', label: 'Meniu' },
+            { id: 'about', label: 'Despre Noi' },
+            { id: 'gallery', label: 'Galerie' },
+            { id: 'contact', label: 'Contact & Rezervări' }
+        ];
+
+        const starDishes = [
+            { name: "Piperchi țârgăsiți", desc: "Specialitate macedoneană autentică cu ardei gras, roșii proaspete, brânză de oaie și ou.", img: "https://images.unsplash.com/photo-1590846406792-0adc7f638f1f?auto=format&fit=crop&q=80&w=800" },
+            { name: "Pită tradițională cu spanac", desc: "Plăcintă macedoneană cu aluat făcut în casă, umplutură bogată de spanac proaspăt și brânză.", img: "https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&q=80&w=800" },
+            { name: "Păstramă de oaie", desc: "Carne de oaie fragedă, aromată cu usturoi, cimbru și boia dulce, servită cu mămăliguță caldă.", img: "https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&q=80&w=800" },
+            { name: "Platou Ciobănesc (2 pers)", desc: "Pastramă de berbecuț, cotlet de berbecuț, brânză de burduf, mămăligă aburindă și ou ochi.", img: "https://images.unsplash.com/photo-1544378730-8b5104aa76f0?auto=format&fit=crop&q=80&w=800" },
+            { name: "Gyros de Pui/Porc", desc: "Carne rumenită perfect, cartofi prăjiți aurii, sos tzatziki răcoros și focaccia proaspătă.", img: "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&q=80&w=800" },
+            { name: "Ciorbă de burtă", desc: "Făcută ca la carte cu oase de vită, smântână bogată, usturoi și oțet, servită fierbinte.", img: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&q=80&w=800" }
+        ];
+
+        const menuCategories = [
+            {
+                title: "Specialitățile Casei (Macedonene)",
+                items: [
+                { name: "Piperchi țârgăsiți", price: "35 lei", desc: "Ardei gras, roșii, brânză de oaie, ou.", img: "https://images.unsplash.com/photo-1590846406792-0adc7f638f1f?auto=format&fit=crop&q=80&w=800" },
+                { name: "Pită de spanac / brânză", price: "30 lei", desc: "Pită tradițională macedoneană cu făină, ou, spanac sau brânză.", img: "https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&q=80&w=800" },
+                { name: "Gyros pui/porc", price: "60 lei", desc: "Carne pui/porc, cartofi prăjiți, sos tzatziki, focaccia (300g).", img: "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&q=80&w=800" },
+                { name: "Antricot de vită macedonesc", price: "75 lei", desc: "Antricot vită, morcov, țelină, dovlecel, vinete, anason, semințe de susan, ardei iute.", img: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=800" }
+                ]
+            },
+            {
+                title: "Ciorbe Tradiționale",
+                items: [
+                { name: "Ciorbă de burtă", price: "27 lei", desc: "Oase vită, burtă vită, legume, smântână, ou, oțet, usturoi.", img: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&q=80&w=800" },
+                { name: "Ciorbă de văcuță", price: "27 lei", desc: "Carne de vită, suc de roșii, cartofi, ceapă, morcov, țelină, ardei gras.", img: "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&q=80&w=800" },
+                { name: "Ciorbă de legume", price: "25 lei", desc: "Suc roșii, cartofi, ceapă, morcov, țelină, ardei gras.", img: "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&q=80&w=800" }
+                ]
+            },
+            {
+                title: "Preparate din Carne",
+                items: [
+                { name: "Păstramă de oaie", price: "60 lei", desc: "Carne de oaie, usturoi, cimbru, boia dulce, servită cu mămăligă (300g).", img: "https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&q=80&w=800" },
+                { name: "Carne la garniță", price: "45 lei", desc: "Carne porc, untură porc, servită cu mămăligă caldă.", img: "https://images.unsplash.com/photo-1544378730-8b5104aa76f0?auto=format&fit=crop&q=80&w=800" },
+                { name: "Pui gorgonzola", price: "45 lei", desc: "Piept de pui, gran cucina, gorgonzola, parmezan, nuci.", img: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&q=80&w=800" },
+                { name: "Șnițel de pui/porc", price: "50 lei", desc: "Carne pui/porc, crustă crocantă de panko.", img: "https://images.unsplash.com/photo-1599921841143-819065a55cc6?auto=format&fit=crop&q=80&w=800" },
+                { name: "Pulpă de pui / Fleică / File porc", price: "37 lei", desc: "Preparate fragede la grătar (200g).", img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&q=80&w=800" }
+                ]
+            },
+            {
+                title: "Platouri & Fructe de Mare",
+                items: [
+                { name: "Platou Ciobănesc (2 pers)", price: "200 lei", desc: "Pastramă berbecuț, cotlet berbecuț, brânză burduf, mămăligă, ou ochi.", img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&q=80&w=800" },
+                { name: "Platou Gurmand (4 pers)", price: "300 lei", desc: "Scăricică, ceafă, pulpă pui, carne la garniță, cârnați, murături, cartofi prăjiți cu brânză.", img: "https://images.unsplash.com/photo-1544025162-831341c59052?auto=format&fit=crop&q=80&w=800" },
+                { name: "Creveți în sos rose", price: "70 lei", desc: "Creveți trasi in tigaie cu sos tomat și gran cucina.", img: "https://images.unsplash.com/photo-1559742811-822873691df8?auto=format&fit=crop&q=80&w=800" }
+                ]
+            },
+            {
+                title: "Deserturi",
+                items: [
+                { name: "Plăcintă cu brânză dulce și stafide", price: "25 lei", desc: "Făcută în casă, servită caldă cu un strop de zahăr pudră.", img: "https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&q=80&w=800" },
+                { name: "Clătite cu gem", price: "18 lei", desc: "Porție generoasă de clătite umplute cu gemul casei.", img: "https://images.unsplash.com/photo-1519676860011-8c4391e45cb4?auto=format&fit=crop&q=80&w=800" },
+                { name: "Papanași uriași", price: "30 lei", desc: "Cu smântână bogată și dulceață de afine sau vișine.", img: "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&q=80&w=800" }
+                ]
+            }
+        ];
+
+        const reviewsData = [
+            { text: "Porții uluitor de generoase! N-am reușit să terminăm tot din farfurie, dar gustul autentic ne-a făcut să cerem la pachet. Neapărat să încercați Platoul Ciobănesc!", author: "Andrei V." },
+            { text: "Gazde excepționale, te fac să te simți parte din familie de cum intri pe ușă. O experiență excelentă de fiecare dată, iar pită cu spanac este ca la bunica.", author: "Maria C." },
+            { text: "Atmosfera e superbă, muzica e exact ce trebuie pentru o seară perfectă cu prietenii. Piperchi țârgăsiți sunt absolut delicioși. Recomand din tot sufletul!", author: "Ionut D." },
+            { text: "Un restaurant unde calitatea nu a scăzut niciodată. Gust autentic macedonean, mâncare foarte gustoasă, servire rapidă. Locul nostru preferat din București.", author: "Elena M." }
+        ];
+
+        const galleryImages = [
+            "https://images.unsplash.com/photo-1525610553991-2bede1a236e2?auto=format&fit=crop&q=80&w=1200", 
+            "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&q=80&w=1200", 
+            "https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&q=80&w=1200", 
+            "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&q=80&w=1200", 
+            "https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&q=80&w=1200", 
+            "https://images.unsplash.com/photo-1478140421924-40e14d08e50b?auto=format&fit=crop&q=80&w=1200"  
+        ];
+
+        // 2. DOM INITIALIZATION & RENDERING
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+            
+            renderNavLinks();
+            renderHomeStarDishes();
+            renderReviews();
+            renderFullMenu();
+            renderGallery();
+            
+            // Handle Navbar Scroll Effect
+            window.addEventListener('scroll', () => {
+                const nav = document.getElementById('navbar');
+                if (window.scrollY > 50) {
+                    nav.classList.add('scrolled');
+                } else {
+                    nav.classList.remove('scrolled');
+                }
+            });
+
+            // Handle Mobile Menu Toggle
+            const toggleBtn = document.getElementById('mobile-toggle');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('toggle-icon');
+
+            toggleBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('open');
+                if(mobileMenu.classList.contains('open')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-xmark');
+                } else {
+                    icon.classList.remove('fa-xmark');
+                    icon.classList.add('fa-bars');
+                }
+            });
+        });
+
+        // 3. NAVIGATION CONTROLLER (SPA Logic)
+        function navigateTo(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            // Show target page
+            document.getElementById('page-' + pageId).classList.add('active');
+            
+            // Update Nav links active state
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if(link.getAttribute('data-target') === pageId) {
+                    link.classList.add('active');
+                }
+            });
+
+            // Close mobile menu if open
+            const mobileMenu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('toggle-icon');
+            if(mobileMenu.classList.contains('open')) {
+                mobileMenu.classList.remove('open');
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            }
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 4. RENDERING FUNCTIONS
+        function renderNavLinks() {
+            const desktopNav = document.getElementById('desktop-links');
+            const mobileNav = document.getElementById('mobile-menu');
+            const footerNav = document.getElementById('footer-links');
+
+            let linksHTML = '';
+            navLinksData.forEach(link => {
+                const activeClass = link.id === 'home' ? 'active' : '';
+                linksHTML += `<button class="nav-link ${activeClass}" data-target="${link.id}" onclick="navigateTo('${link.id}')">${link.label}</button>`;
+            });
+
+            // Add call button to desktop
+            desktopNav.innerHTML = linksHTML + `<a href="tel:0786359511" class="btn btn-accent" style="padding: 0.5rem 1.5rem;"><i class="fa-solid fa-phone" style="margin-right:0.5rem;"></i> Sună acum</a>`;
+            
+            // Add call button to mobile
+            mobileNav.innerHTML = linksHTML + `<a href="tel:0786359511" class="btn btn-accent" style="margin-top: 1rem;"><i class="fa-solid fa-phone" style="margin-right:0.5rem;"></i> 0786 359 511</a>`;
+
+            // Footer nav (simple list)
+            footerNav.innerHTML = navLinksData.map(link => 
+                `<li><a href="#" style="transition: color 0.3s;" onclick="event.preventDefault(); navigateTo('${link.id}')" onmouseover="this.style.color='var(--color-accent)'" onmouseout="this.style.color='#a8a29e'">${link.label}</a></li>`
+            ).join('');
+        }
+
+        function renderHomeStarDishes() {
+            const container = document.getElementById('home-star-dishes');
+            container.innerHTML = starDishes.map(dish => `
+                <div class="card">
+                    <div class="card-img">
+                        <img src="${dish.img}" alt="${dish.name}">
+                    </div>
+                    <div class="card-body">
+                        <h4 style="font-size: 1.25rem;">${dish.name}</h4>
+                        <p class="text-muted mb-4" style="display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;">${dish.desc}</p>
+                        <button style="background:none; border:none; color:var(--color-primary); font-weight:600; cursor:pointer;" onclick="navigateTo('menu')">Vezi detalii</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderReviews() {
+            const container = document.getElementById('home-reviews');
+            container.innerHTML = reviewsData.map(review => `
+                <div class="review-card">
+                    <p style="font-size: 1.1rem; font-style: italic; margin-bottom: 1.5rem; color: #e7e5e4;">„${review.text}”</p>
+                    <p style="color: var(--color-accent); font-weight: 600;">- ${review.author}</p>
+                </div>
+            `).join('');
+        }
+
+        function renderFullMenu() {
+            const container = document.getElementById('menu-container');
+            container.innerHTML = menuCategories.map(category => `
+                <div class="menu-category">
+                    <h2 class="menu-category-title">${category.title}</h2>
+                    <div class="grid md:grid-cols-2">
+                        ${category.items.map(item => `
+                            <div class="menu-item">
+                                <div class="menu-item-img">
+                                    <img src="${item.img}" alt="${item.name}">
+                                </div>
+                                <div class="menu-item-info">
+                                    <div class="menu-item-header">
+                                        <div class="menu-item-name">${item.name}</div>
+                                        <div class="menu-item-price">${item.price}</div>
+                                    </div>
+                                    <p class="text-muted" style="font-size: 0.9rem;">${item.desc}</p>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderGallery() {
+            const container = document.getElementById('gallery-container');
+            
+            // Combine standard gallery images with some food images for a richer gallery
+            const allImages = [...galleryImages];
+            starDishes.slice(0,3).forEach(dish => {
+                allImages.push(dish.img);
+            });
+
+            container.innerHTML = allImages.map((imgSrc, index) => `
+                <div class="gallery-item">
+                    <img src="${imgSrc}" alt="Galerie imagine ${index + 1}">
+                    <div class="gallery-overlay">
+                        <i class="fa-solid fa-magnifying-glass-plus" style="font-size: 2rem;"></i>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+    </script>
+</body>
+</html>
